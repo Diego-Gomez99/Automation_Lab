@@ -1,28 +1,41 @@
 @echo off
 echo ===================================================
-echo   Running Unreal Engine 5.4 Automation Suite
+echo   1. Building Automation_LabEditor (Win64 Development)
 echo ===================================================
 
-set ENGINE_PATH="C:\Program Files\Epic Games\UE_5.4\Engine\Build\BatchFiles\RunUAT.bat"
+set BUILD_BAT="C:\Program Files\Epic Games\UE_5.4\Engine\Build\BatchFiles\Build.bat"
+set EDITOR_CMD="C:\Program Files\Epic Games\UE_5.4\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 set PROJECT_PATH="D:\Unreal_Engine_Automation\Automation_Lab\Automation_Lab.uproject"
 set REPORT_PATH="D:\Unreal_Engine_Automation\Automation_Lab\Saved\Automation\Reports"
+set LOG_FILE="%REPORT_PATH%\AutomationTestResults.log"
 
-if not exist %REPORT_PATH% mkdir %REPORT_PATH%
-
-call %ENGINE_PATH% BuildCookRun -project=%PROJECT_PATH% -build -compile -run -ExecCmds="Automation RunTests AutomationLab; Quit" -unattended -nullrhi -log -stdout
+call %BUILD_BAT% Automation_LabEditor Win64 Development %PROJECT_PATH% -waitmutex
 
 if %ERRORLEVEL% NEQ 0 (
     echo.
-    echo [ERROR] Automation tests failed with code %ERRORLEVEL%!
-    exit /b %ERRORLEVEL%
+    echo [ERROR] Build FAILED! Fix compilation errors before running tests.
+    exit /b 1
 )
 
-:: 1. Copiar log completo
-copy /Y "%APPDATA%\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.4\Client.log" "%REPORT_PATH%\AutomationTestResults.log" >nul
+echo.
+echo ===================================================
+echo   2. Running Unreal Engine 5.4 Automation Suite
+echo ===================================================
 
-:: 2. Generar index.html extrayendo las lineas clave de ejecucion
-powershell -Command "$log = Get-Content '%REPORT_PATH%\AutomationTestResults.log'; $filtered = $log | Select-String -Pattern 'AutomationLab', 'LogAutomation', 'Executing', 'Test', 'Passed', 'Failed' | Out-String; if ([string]::IsNullOrWhiteSpace($filtered)) { $filtered = 'No matched test lines found. Check raw log.' }; $html = '<html><head><title>UE5 Test Report</title><style>body{font-family:sans-serif;background:#1e1e1e;color:#ddd;padding:20px;} pre{background:#2d2d2d;padding:15px;border-radius:5px;overflow-x:auto;color:#4EC9B0;} .success{color:#4EC9B0;}</style></head><body><h1 class=\"success\">Automation Test Report - SUCCESS</h1><hr><h3>Execution Summary Log:</h3><pre>' + $filtered + '</pre></body></html>'; Set-Content -Path '%REPORT_PATH%\index.html' -Value $html"
+if not exist %REPORT_PATH% mkdir %REPORT_PATH%
+
+%EDITOR_CMD% %PROJECT_PATH% -ExecCmds="Automation RunTests AutomationLab; Quit" -unattended -nopause -nullrhi -nosplash -abslog=%LOG_FILE% -ReportExportPath=%REPORT_PATH%
+
+powershell -Command "$log = Get-Content '%REPORT_PATH%\AutomationTestResults.log'; $failures = ($log | Select-String -Pattern 'Result=\{Fail\}|Error:\s+Expected|HealthPickupTest\.cpp') -join [Environment]::NewLine; $fullSummary = ($log | Select-String -Pattern 'Test Completed\. Result=|Error:\s+Expected|HealthPickupTest\.cpp') -join [Environment]::NewLine; $hasFail = -not [string]::IsNullOrWhiteSpace($failures); if ([string]::IsNullOrWhiteSpace($failures)) { $failures = 'No failures detected.' }; if ([string]::IsNullOrWhiteSpace($fullSummary)) { $fullSummary = 'No test summary lines found.' }; $status = if ($hasFail) { 'FAILED' } else { 'SUCCESS' }; $cssClass = if ($hasFail) { 'fail' } else { 'success' }; $html = '<html><head><title>UE5 Test Report</title><style>body{font-family:Segoe UI,sans-serif;background:#1e1e1e;color:#ddd;padding:24px;max-width:1100px;margin:auto;} pre{background:#252526;padding:15px;border-radius:6px;overflow-x:auto;border-left:4px solid #555;line-height:1.45;} .fail-box{border-left-color:#f44747;color:#ff9e9e;} .success{color:#4ec9b0;} .fail{color:#f44747;} summary{cursor:pointer;color:#9cdcfe;margin-top:20px;font-weight:bold;}</style></head><body><h1 class=\"' + $cssClass + '\">Automation Test Report - ' + $status + '</h1><hr><h3>Failed Tests &amp; Assertions:</h3><pre class=\"fail-box\">' + $failures + '</pre><details><summary>Check out all the execured tests</summary><pre>' + $fullSummary + '</pre></details></body></html>'; Set-Content -Path '%REPORT_PATH%\index.html' -Value $html; if ($hasFail) { exit 1 }"
+
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo [ERROR] One or more automation tests FAILED! Check %REPORT_PATH%\index.html
+    start "" "%REPORT_PATH%\index.html"
+    exit /b 1
+)
 
 echo.
-echo [SUCCESS] Report generated! Check Saved\Automation\Reports\index.html
+echo [SUCCESS] All tests passed! Check %REPORT_PATH%\index.html
+start "" "%REPORT_PATH%\index.html"
 exit /b 0

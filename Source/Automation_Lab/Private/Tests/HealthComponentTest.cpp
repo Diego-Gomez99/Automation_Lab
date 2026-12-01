@@ -29,7 +29,15 @@ bool FHHealthComponentDamageTest::RunTest(const FString& Parameters)
  TestEqual("Health should not be less than 0", HealthComp->GetCurrentHealth(), 0.0f);
  TestTrue("Character should be DEAD", HealthComp->GetIsDead());
  AddInfo(TEXT("[CHECK 3] Lethal damages applied: Character has dead!"));
- 
+
+// Testing Heal a player when is Dead
+HealthComp->Heal(100.0f);
+TestEqual("Health should not be less than 0", HealthComp->GetCurrentHealth(), 0.0f);
+AddInfo(FString::Printf(TEXT("[CHECK 4] Heal Applied: Dead player should not be healed. Current health is %f"), HealthComp->GetCurrentHealth()));
+
+TestTrue("Player must remain Dead after Heal attempt", HealthComp->GetIsDead());
+AddInfo(TEXT("[Check 4] Player status Correct, player is still Dead after healing"));
+
  return true;
 
 }
