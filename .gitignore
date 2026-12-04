@@ -4,6 +4,7 @@ Intermediate/
 Saved/*
 !Saved/Automation/
 !Saved/Automation/Reports/
+Saved/Automation/Reports/*-backup-*.log
 .vs/
 .idea/
 *.sln
