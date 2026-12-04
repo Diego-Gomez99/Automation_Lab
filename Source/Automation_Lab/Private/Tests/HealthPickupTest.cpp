@@ -85,6 +85,23 @@ void FHealthPickupActorSpec::Define()
 			TestTrue(TEXT("Pickup should be destroyed after healing"), !WeakPickup.IsValid());
 		});
 
+		It("Should NOT heal or destroy itself when player is already at max health", [this]()
+		{
+			// Arrange: We make sure the our player's health is 100% 
+			const float MaxHealth = PlayerHealthComp->GetMaxHealth();
+			PlayerHealthComp->Heal(MaxHealth);
+			TWeakObjectPtr<AHealthPickup> WeakPickup = SpawnedPickup;
+
+			//Action: Simulate the collision / overlap the player
+			FHitResult HitResult;
+			SpawnedPickup->OnSphereBeginOverlap(nullptr, TestPlayer, nullptr, 0, false, HitResult);
+			TestWorld->Tick(LEVELTICK_ALL,0.016f);
+
+			//Aseertion: The health is still max and the pickup still existing
+			TestEqual(TEXT("Player Health should remain at max health"), PlayerHealthComp->GetCurrentHealth(), MaxHealth);
+			TestTrue(TEXT("Pickup should NOT be destroyed when player is at max health"), WeakPickup.IsValid());
+		}
+
 		// Clean up spawned actors after each test
 		AfterEach([this]()
 		{
