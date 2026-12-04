@@ -42,8 +42,12 @@ void AHealthPickup::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponen
 
 	if (UHealthComponent* HealthComp = OtherActor->FindComponentByClass<UHealthComponent>())
 	{
-		HealthComp->Heal(HealthAmount);
-		Destroy();
+		if (HealthComp->GetCurrentHealth() < HealthComp->GetMaxHealth())
+		{
+			HealthComp->Heal(HealthAmount);
+			Destroy();
+		}
+		
 	}
 	
 }

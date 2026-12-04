@@ -95,12 +95,12 @@ void FHealthPickupActorSpec::Define()
 			//Action: Simulate the collision / overlap the player
 			FHitResult HitResult;
 			SpawnedPickup->OnSphereBeginOverlap(nullptr, TestPlayer, nullptr, 0, false, HitResult);
-			TestWorld->Tick(LEVELTICK_ALL,0.016f);
+			
 
 			//Aseertion: The health is still max and the pickup still existing
 			TestEqual(TEXT("Player Health should remain at max health"), PlayerHealthComp->GetCurrentHealth(), MaxHealth);
 			TestTrue(TEXT("Pickup should NOT be destroyed when player is at max health"), WeakPickup.IsValid());
-		}
+		});
 
 		// Clean up spawned actors after each test
 		AfterEach([this]()
