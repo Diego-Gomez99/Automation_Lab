@@ -27,6 +27,6 @@ jobs:
         with:
           name: ue5-automation-report
           path: |
-          D:/Unreal_Engine_Automation/Automation_Lab/Saved/Automation/Reports/index.html
-          D:/Unreal_Engine_Automation/Automation_Lab/Saved/Automation/Reports/AutomationTestResults.log
+          Saved/Automation/Reports/index.html
+          Saved/Automation/Reports/AutomationTestResults.log
           retention-days: 14
