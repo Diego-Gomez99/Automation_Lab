@@ -21,7 +21,7 @@ AHealthPickup::AHealthPickup()
 	CollisionSphere->SetCollisionResponseToAllChannels(ECR_Ignore);
 	CollisionSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
 
-	
+
 }
 
 // Called when the game starts or when spawned
@@ -45,7 +45,7 @@ void AHealthPickup::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponen
 		if (HealthComp->GetCurrentHealth() < HealthComp->GetMaxHealth())
 		{
 			HealthComp->Heal(HealthAmount);
-			Destroy();
+			//Destroy();
 		}
 		
 	}

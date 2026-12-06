@@ -2,8 +2,8 @@
 	"devices": [
 		{
 			"deviceName": "DESKTOP-1SV6LCP",
-			"instance": "A8F414424AE8DDA57BD60A8F590E1ED4",
-			"instanceName": "DESKTOP-1SV6LCP-19408",
+			"instance": "582CB7654856F695AC64B793CFD1D2CC",
+			"instanceName": "DESKTOP-1SV6LCP-25468",
 			"platform": "WindowsEditor",
 			"oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
 			"model": "Default",
@@ -15,13 +15,13 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.12.04-16.48.19",
+	"reportCreatedOn": "2026.12.06-12.44.29",
 	"succeeded": 5,
 	"succeededWithWarnings": 0,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 1.1410343647003174,
+	"totalDuration": 2.1568303108215332,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "",
 	"tests": [
@@ -30,9 +30,9 @@
 			"fullTestPath": "AutomationLab.Actors.HealthPickup.AHealthPickup Overlap Behavior.Should heal the player and destroy itself when overlapped",
 			"state": "Success",
 			"deviceInstance": [
-				"A8F414424AE8DDA57BD60A8F590E1ED4"
+				"582CB7654856F695AC64B793CFD1D2CC"
 			],
-			"duration": 0.024571001529693604,
+			"duration": 0.020207997411489487,
 			"dateTime": "0001.01.01-00.00.00",
 			"entries": [],
 			"warnings": 0,
@@ -44,9 +44,9 @@
 			"fullTestPath": "AutomationLab.Actors.HealthPickup.AHealthPickup Overlap Behavior.Should NOT heal or destroy itself when player is already at max health",
 			"state": "Success",
 			"deviceInstance": [
-				"A8F414424AE8DDA57BD60A8F590E1ED4"
+				"582CB7654856F695AC64B793CFD1D2CC"
 			],
-			"duration": 0.017340999096632004,
+			"duration": 0.46431741118431091,
 			"dateTime": "0001.01.01-00.00.00",
 			"entries": [],
 			"warnings": 0,
@@ -58,9 +58,9 @@
 			"fullTestPath": "AutomationLab.Integration.HealthComponent.ActorDamage",
 			"state": "Success",
 			"deviceInstance": [
-				"A8F414424AE8DDA57BD60A8F590E1ED4"
+				"582CB7654856F695AC64B793CFD1D2CC"
 			],
-			"duration": 1.0831141471862793,
+			"duration": 1.6558239459991455,
 			"dateTime": "0001.01.01-00.00.00",
 			"entries": [
 				{
@@ -73,19 +73,19 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
 					{
 						"type": "Info",
-						"message": "LogWorldPartition: GenerateStreaming for 'ThirdPersonMap' took 1.761 ms [log]",
+						"message": "LogWorldPartition: GenerateStreaming for 'ThirdPersonMap' took 12.585 ms [log]",
 						"context": "",
 						"artifact": "00000000000000000000000000000000"
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -97,19 +97,19 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
 					{
 						"type": "Info",
-						"message": "LogWorldPartition: WorldPartition initialize took 1.283 ms (total: 38.089 ms) [log]",
+						"message": "LogWorldPartition: WorldPartition initialize took 1.209 ms (total: 39.083 ms) [log]",
 						"context": "",
 						"artifact": "00000000000000000000000000000000"
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -121,7 +121,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -133,7 +133,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -145,7 +145,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -157,7 +157,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -169,7 +169,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -181,7 +181,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -193,7 +193,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -205,7 +205,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -217,7 +217,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -229,7 +229,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -241,7 +241,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -253,7 +253,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -265,7 +265,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -277,7 +277,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -289,7 +289,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -301,7 +301,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -313,7 +313,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -325,7 +325,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -337,7 +337,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -349,7 +349,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -361,7 +361,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.18"
+					"timestamp": "2026.12.06-18.44.28"
 				},
 				{
 					"event":
@@ -373,7 +373,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				}
 			],
 			"warnings": 0,
@@ -385,9 +385,9 @@
 			"fullTestPath": "AutomationLab.Mechanics.HealthComponent.Heal",
 			"state": "Success",
 			"deviceInstance": [
-				"A8F414424AE8DDA57BD60A8F590E1ED4"
+				"582CB7654856F695AC64B793CFD1D2CC"
 			],
-			"duration": 0.0079411007463932037,
+			"duration": 0.0080802999436855316,
 			"dateTime": "0001.01.01-00.00.00",
 			"entries": [
 				{
@@ -400,7 +400,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -412,7 +412,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -424,7 +424,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				}
 			],
 			"warnings": 0,
@@ -436,9 +436,9 @@
 			"fullTestPath": "AutomationLab.Mechanics.HealthComponent.TakeDamage",
 			"state": "Success",
 			"deviceInstance": [
-				"A8F414424AE8DDA57BD60A8F590E1ED4"
+				"582CB7654856F695AC64B793CFD1D2CC"
 			],
-			"duration": 0.0080671012401580811,
+			"duration": 0.008400697261095047,
 			"dateTime": "0001.01.01-00.00.00",
 			"entries": [
 				{
@@ -451,7 +451,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -463,7 +463,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -475,7 +475,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -487,7 +487,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -499,7 +499,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				},
 				{
 					"event":
@@ -511,7 +511,7 @@
 					},
 					"filename": "",
 					"lineNumber": -1,
-					"timestamp": "2026.12.04-22.48.19"
+					"timestamp": "2026.12.06-18.44.29"
 				}
 			],
 			"warnings": 0,
